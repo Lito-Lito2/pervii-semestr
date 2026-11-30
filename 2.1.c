@@ -1,15 +1,14 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 
 /**
  * @brief перечисляемый тип для выбора способа обмена значений
  */
-enum Method
+typedef enum Method
 {
     WITH_C = 1,
     WITHOUT_C = 2
-};
+} Method;
 
 /**
  * @brief меняет местами значения с использованием третьей переменной
@@ -56,8 +55,8 @@ int main()
     double b = ReadDouble();
 
     printf("Выберите способ обмена значений:\n");
-    printf("1 - с использованием третьей переменной\n");
-    printf("2 - без использования третьей переменной\n");
+    printf("%d - с использованием третьей переменной\n", WITH_C);
+    printf("%d - без использования третьей переменной\n", WITHOUT_C);
 
     Choise(a, b);
 
@@ -78,12 +77,14 @@ double ReadDouble()
 
 void Choise(double a, double b)
 {
-    int method = 0;
+    int choice = 0;
 
-    if (scanf("%d", &method) != 1) {
+    if (scanf("%d", &choice) != 1) {
         printf("Error: incorrect type\n");
         exit(1);
     }
+
+    Method method = (Method)choice;
 
     if (method == WITH_C) {
         SwapWithC(a, b);
