@@ -1,4 +1,3 @@
-
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -38,14 +37,16 @@ int main()
     printf("введите x: ");
     double x = GetPositiveValue();
 
-    printf("y = %.3f", CountingFunction(a, x));
+    printf("y = %.3f\n", CountingFunction(a, x));
 
     return 0;
 }
 
-double ReadValue(){
+double ReadValue()
+{
     double x = 0;
-    if(scanf("%lf", &x) != 1){
+    if (scanf("%lf", &x) != 1)
+    {
         printf("Ошибка: неверный ввод");
         exit(1);
     }
@@ -53,18 +54,24 @@ double ReadValue(){
     return x;
 }
 
-double GetPositiveValue(){
+double GetPositiveValue()
+{
     double value = ReadValue();
-    if(value < 0){
-      printf("Неверный ввод");
-      exit(1);
-      }
+    if (value < 0)
+    {
+        printf("Неверный ввод");
+        exit(1);
+    }
+
     return value;
 }
 
-double CountingFunction(const double a, const double x){
-
-    if(x > a){
+double CountingFunction(const double a, const double x)
+{
+    if (x > a)
+    {
         return x * sin(x) * sin(x);
-    }else return x * cos(x) * cos(x);
+    }
+
+    return x * cos(x) * cos(x);
 }
