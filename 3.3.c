@@ -37,8 +37,16 @@ int main()
     const double e = 0.0001;
 
     printf("%10s %10s %10s\n", "x", "y", "S");
-    for (double x = xbegin; x < xend + step / 2; x += step)
+
+    for (int i = 0; ; i++)
     {
+        double x = xbegin + i * step;
+
+        if (x > xend)
+        {
+            break;
+        }
+
         printf("%10lf %10lf %10lf\n", x, getY(x), getSum(x, e));
     }
 
@@ -57,8 +65,9 @@ double getCoef(const double x, const int i)
 
 double getSum(const double x, const double e)
 {
-    double a = 1.0;                   // первый член при n = 0
+    double a = 1.0;
     double result = 0.0;
+
     for (int i = 0; fabs(a) >= e; i++)
     {
         result += a;
