@@ -10,13 +10,6 @@
 double ReadValue();
 
 /**
- * @brief проверяет корректность ввода
- *
- * @return корректное полученное значение
- */
-double GetPositiveValue();
-
-/**
  * @brief считает функцию
  *
  * @param a - константа
@@ -35,7 +28,7 @@ int main()
     const double a = 2.5;
 
     printf("введите x: ");
-    double x = GetPositiveValue();
+    double x = ReadValue();
 
     printf("y = %.3f\n", CountingFunction(a, x));
 
@@ -52,18 +45,6 @@ double ReadValue()
     }
 
     return x;
-}
-
-double GetPositiveValue()
-{
-    double value = ReadValue();
-    if (value < 0)
-    {
-        printf("Неверный ввод");
-        exit(1);
-    }
-
-    return value;
 }
 
 double CountingFunction(const double a, const double x)
